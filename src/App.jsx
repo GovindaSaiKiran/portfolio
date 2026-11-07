@@ -564,6 +564,16 @@ export default function App() {
     return matchCat && matchQuery
   })
 
+  // Automatically synchronize active project stage when filtered list changes
+  useEffect(() => {
+    if (filteredProjects.length > 0) {
+      const exists = filteredProjects.some((p) => p.id === activeProjectId)
+      if (!exists) {
+        setActiveProjectId(filteredProjects[0].id)
+      }
+    }
+  }, [selectedCategory, searchQuery])
+
   // Selected project object for the stage
   const activeProject = projects.find((p) => p.id === activeProjectId) || projects[0]
   const activeCuriosity = curiosity[selectedCuriosityKey]
