@@ -316,44 +316,44 @@ button {
   transition: all 0.3s ease;
 }
 
-.masthead-brand {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.brand-sigil {
+.masthead-brand-mark {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02));
+  gap: 0.4rem;
+  padding: 0.45rem 1rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.05);
   border: 1px solid var(--border-bright);
-  color: var(--theme-primary);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  transition: all 0.25s var(--ease-snappy);
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.masthead-brand-mark:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--theme-primary);
+  box-shadow: 0 0 20px var(--theme-glow);
+  transform: translateY(-1px);
+}
+
+.brand-monogram-txt {
   font-family: var(--font-display);
+  font-size: 1.15rem;
   font-weight: 800;
-  font-size: 0.95rem;
-}
-
-.brand-meta-stamp {
-  display: flex;
-  flex-direction: column;
-}
-
-.brand-name {
-  font-family: var(--font-display);
-  font-size: 0.95rem;
-  font-weight: 700;
+  letter-spacing: 0.08em;
   color: var(--text-pure);
-  letter-spacing: -0.02em;
+  line-height: 1;
 }
 
-.brand-coords {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  color: var(--text-muted);
+.brand-accent-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--theme-primary);
+  box-shadow: 0 0 10px var(--theme-primary);
+  display: inline-block;
+  animation: pulseBeacon 1.8s infinite ease-in-out;
 }
 
 .dock-nav-links {
@@ -1390,11 +1390,17 @@ button {
   color: var(--text-muted);
 }
 
-.lab-skill-gauge {
+.lab-skill-tag {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   font-weight: 600;
+  padding: 0.22rem 0.6rem;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
   color: var(--theme-primary);
+  letter-spacing: 0.04em;
+  white-space: nowrap;
 }
 
 /* ==========================================================================
@@ -2174,7 +2180,7 @@ input:focus-visible {
   }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 1060px) {
   .editorial-container {
     padding: 5rem 1.5rem;
   }

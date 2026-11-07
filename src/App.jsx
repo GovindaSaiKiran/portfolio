@@ -281,7 +281,7 @@ export default function App() {
     if (window.matchMedia('(pointer: coarse)').matches) return
 
     const elements = document.querySelectorAll(
-      '.magnetic-primary-btn, .magnetic-ghost-btn, .social-pill-icon, .brand-sigil, .cli-launcher-btn, .theme-switch-pill, .sound-toggle-pill'
+      '.magnetic-primary-btn, .magnetic-ghost-btn, .social-pill-icon, .masthead-brand-mark, .cli-launcher-btn, .theme-switch-pill, .sound-toggle-pill'
     )
 
     const cleanups = []
@@ -598,15 +598,12 @@ export default function App() {
         <div className="telemetry-glass-dock">
           <a
             href="#hero"
-            className="masthead-brand"
+            className="masthead-brand-mark"
             onClick={() => playSoundTone(520, 0.05)}
-            aria-label="Home"
+            aria-label="Taninki Govinda Sai Kiran Home"
           >
-            <div className="brand-sigil">{personalInfo.monogram}</div>
-            <div className="brand-meta-stamp">
-              <span className="brand-name">{personalInfo.name.split(' ')[0]}</span>
-              <span className="brand-coords">{personalInfo.coordinates}</span>
-            </div>
+            <span className="brand-monogram-txt">{personalInfo.monogram}</span>
+            <span className="brand-accent-dot" />
           </a>
 
           <nav className="dock-nav-links" aria-label="Main navigation">
@@ -1153,7 +1150,7 @@ export default function App() {
                           <span className="lab-skill-name">{s.name}</span>
                           <span className="lab-skill-role">{s.role}</span>
                         </div>
-                        <span className="lab-skill-gauge">{s.exp}</span>
+                        <span className="lab-skill-tag">{s.tag}</span>
                       </div>
                     ))}
                   </div>
